@@ -110,7 +110,7 @@ public class Coordinator {
             int id = entry.getKey();
             long start = entry.getValue();
 
-            if (now - start > TIMEOUT_MS && !mapStatus.get(id)) {
+            if (now - start > TIMEOUT_MS && !Boolean.TRUE.equals(mapStatus.get(id))) {
                 expired.add(new MapTask(id, null, reduceTaskCount));
             }
         }
@@ -124,7 +124,7 @@ public class Coordinator {
             int id = entry.getKey();
             long start = entry.getValue();
 
-            if (now - start > TIMEOUT_MS && !reduceStatus.get(id)) {
+            if (now - start > TIMEOUT_MS && !Boolean.TRUE.equals(reduceStatus.get(id))) {
                 expired.add(new ReduceTask(id, id, intermediateFilesByReduce.get(id)));
             }
         }
