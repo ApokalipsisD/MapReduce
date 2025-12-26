@@ -3,19 +3,15 @@ package org.example;
 import org.example.exception.FileReadWriteException;
 import org.example.service.Coordinator;
 import org.example.service.Worker;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Main {
-    private static final Logger log = LoggerFactory.getLogger(Main.class);
 
     private static final String INTERMEDIATE_FILES_FOLDER = "intermediate_files";
     private static final String OUTPUT_FILES_FOLDER = "output_files";
@@ -36,9 +32,8 @@ public class Main {
             files = stream
                     .filter(Files::isRegularFile)
                     .map(Path::toString)
-                    .collect(Collectors.toList());
+                    .toList();
         } catch (IOException e) {
-            log.error(e.getMessage());
             throw new FileReadWriteException("Failed to read folder: " + folderPath, e);
         }
 

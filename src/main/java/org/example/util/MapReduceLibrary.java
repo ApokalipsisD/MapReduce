@@ -9,6 +9,8 @@ import java.util.regex.Pattern;
 
 public class MapReduceLibrary {
 
+    private MapReduceLibrary() {}
+
     public static List<KeyValue> map(String content) {
         List<KeyValue> list = new ArrayList<>();
 
